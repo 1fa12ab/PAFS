@@ -1,0 +1,44 @@
+seed: 42
+device: cuda
+
+paths:
+  data_root: ./data/cifar100
+  checkpoint_dir: ./checkpoints
+  output_dir: ./outputs
+
+model:
+  num_classes: 100
+  image_size: 224
+  lr: 0.005
+
+federated:
+  num_clients: 10
+  malicious_ratio: 0.2
+  client_dataset_size: 256
+  batch_size: 8
+  normal_epochs: 1
+  poisoning_rounds: 1
+  target_client_index: 0
+  target_class: 0
+
+malicious_model:
+  epochs: 1
+  batch_size: 32
+  dataset_size: 1024
+  lr: 0.001
+
+generator:
+  epochs: 1
+  batch_size: 8
+  lr: 0.0001
+  lambda_h: 0.01
+  hff_stage_weights: [5.0, 5.0, 5.0, 5.0, 1.0]
+  pretrained_path: null
+
+robust_aggregation:
+  fang_val_size: 100
+
+reconstruction:
+  random_target: true
+  save_images: true
+  compute_lpips: true

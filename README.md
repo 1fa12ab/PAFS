@@ -80,26 +80,7 @@ The final generator checkpoints will be released separately.
 
 ## Reproducibility
 
-The experimental configurations are provided to facilitate academic reproducibility. Full end-to-end verification of the refactored implementation remains pending.
-
-## Citation
-
-If you find this work useful in your research, please consider citing our paper:
-
-```bibtex
-@article{wu2026pafs,
-  author  = {Wu, Liwen and Xin, Yubo and Zhou, Kaixiang and
-             Gong, Haixiao and Nie, Yuqi and Yao, Shaowen and
-             He, Jie and Xu, Caixu and Lv, Xingguo and
-             Gao, Zhan and Yang, Jiewen},
-  title   = {Generative Client-Side Gradient Leakage Attack
-             via Poisoning-Driven Analytical Feature Separation
-             in Federated Learning},
-  journal = {IEEE Internet of Things Journal},
-  year    = {2026},
-  doi     = {10.1109/JIOT.2026.3730897}
-}
-```
+The provided configurations follow the experimental settings described in the paper. The refactored implementation has not yet been fully validated against all reported results.
 
 ## Research Use Only
 

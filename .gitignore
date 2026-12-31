@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+data/cifar100/
+data/imagenet/
+checkpoints/
+outputs/
+*.pth
+*.pt
+*.npy

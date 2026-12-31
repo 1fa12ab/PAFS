@@ -1,0 +1,74 @@
+# Paper-scale ImageNet configuration (Section IV-A & Table III).
+# Note: Table VIII does not report Multi-Krum or Fang evaluations on ImageNet.
+
+seed: 42
+device: cuda
+
+dataset:
+  name: imagenet
+  image_size: 224
+  resize_before_to_tensor: false
+
+paths:
+  data_root: ./data/imagenet
+  checkpoint_dir: ./checkpoints/imagenet_paper
+  output_dir: ./outputs/imagenet_paper
+
+model:
+  num_classes: 1000
+  image_size: 224
+  lr: 0.1
+
+federated:
+  num_clients: 10
+  malicious_ratio: 0.2
+  client_dataset_size: 128000
+  batch_size: 8
+  normal_batch_size: 128
+  normal_epochs: 20
+  poisoning_epochs: 1
+  max_batches_per_epoch: null
+  poisoning_rounds: 1
+  target_client_index: 0
+  target_class: 0
+  use_gradient_alignment_for_none: false
+
+malicious_model:
+  epochs: 10
+  batch_size: 512
+  dataset_size: 1500000
+  lr: 0.01
+
+generator:
+  aux_dataset: imagenet
+  aux_data_root: ./data/imagenet
+  aux_sample_rate: 0.2
+  epochs: 12
+  batch_size: 24
+  lr: 0.0001
+  lambda_h: 0.01
+  hff_weights:
+    w1: 5.0
+    w2: 5.0
+    w3: 5.0
+    w4: 5.0
+    w5: 1.0
+  hff_stage_weights: [5.0, 5.0, 5.0, 5.0, 1.0]
+  # Set pretrained_path to the reference [21] weights to match Section IV-A fine-tuning.
+  # When pretrained_path is null with init_source: auto, training starts from random init
+  # and logs init_source=random truthfully in history.csv.
+  pretrained_path: null
+  checkpoint_path: ./checkpoints/imagenet_paper/generator_imagenet.pth
+  init_source: auto
+
+robust_aggregation:
+  fang_val_size: 100
+
+reconstruction:
+  random_target: true
+  fixed_target_occurrence: null
+  use_defense_in_reconstruction: false
+  save_images: true
+  compute_lpips: true
+  compute_feature_metrics: true
+  allow_random_generator: false

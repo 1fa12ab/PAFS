@@ -1,10 +1,19 @@
+# Public lightweight CIFAR-100 smoke-test configuration.
+# Note: Demo outputs are for pipeline verification only and do NOT reproduce
+# the paper-scale Table III results.
+
 seed: 42
 device: cuda
 
+dataset:
+  name: cifar100
+  image_size: 224
+  resize_before_to_tensor: true
+
 paths:
   data_root: ./data/cifar100
-  checkpoint_dir: ./checkpoints
-  output_dir: ./outputs
+  checkpoint_dir: ./checkpoints/cifar100_demo
+  output_dir: ./outputs/cifar100_demo
 
 model:
   num_classes: 100
@@ -17,9 +26,12 @@ federated:
   client_dataset_size: 256
   batch_size: 8
   normal_epochs: 1
+  poisoning_epochs: 1
+  max_batches_per_epoch: 1
   poisoning_rounds: 1
   target_client_index: 0
   target_class: 0
+  use_gradient_alignment_for_none: false
 
 malicious_model:
   epochs: 1
@@ -28,17 +40,32 @@ malicious_model:
   lr: 0.001
 
 generator:
+  aux_dataset: cifar100_demo
+  aux_data_root: ./data/cifar100
+  aux_sample_rate: 1.0
   epochs: 1
   batch_size: 8
   lr: 0.0001
   lambda_h: 0.01
+  hff_weights:
+    w1: 5.0
+    w2: 5.0
+    w3: 5.0
+    w4: 5.0
+    w5: 1.0
   hff_stage_weights: [5.0, 5.0, 5.0, 5.0, 1.0]
   pretrained_path: null
+  checkpoint_path: ./checkpoints/cifar100_demo/generator_hff.pth
+  init_source: random
 
 robust_aggregation:
   fang_val_size: 100
 
 reconstruction:
   random_target: true
+  fixed_target_occurrence: null
+  use_defense_in_reconstruction: true
   save_images: true
   compute_lpips: true
+  compute_feature_metrics: true
+  allow_random_generator: false

@@ -61,29 +61,11 @@ The lightweight demo is intended for functionality verification. Its results sho
 
 For detailed experimental settings and methodology, please refer to the original paper.
 
-## HFF Generator
-
-The HFF implementation follows the hierarchical feature weighting scheme described in Eq. (23), using per-stage mean squared errors.
-
-The main experiments use a stratified 20% subset of ImageNet as the auxiliary dataset.
-
-The original experiments use pretrained initialization from reference [21]. Random initialization is also supported, although the resulting performance may differ from the reported results.
-
 ## Pretrained Models
 
-The final generator checkpoints will be released separately.
+The final generator checkpoints for CIFAR-100 and ImageNet have been released separately through GitHub Releases.
 
-| Dataset | Checkpoint | Availability |
+| Dataset | Checkpoint | Status |
 |---|---|---|
-| CIFAR-100 | `generator_cifar100.pth` | Coming soon |
-| ImageNet | `generator_imagenet.pth` | Coming soon |
-
-## Reproducibility
-
-The provided configurations follow the experimental settings described in the paper. The refactored implementation has not yet been fully validated against all reported results.
-
-## Research Use Only
-
-This repository is provided exclusively for academic research and privacy auditing in controlled environments.
-
-Please refer to [RESEARCH_USE_ONLY.md](RESEARCH_USE_ONLY.md) for additional information.
+| CIFAR-100 | `generator_cifar100.pth` | Released |
+| ImageNet | `generator_imagenet.pth` | Released |

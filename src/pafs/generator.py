@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Sequence
 
 import torch
 import torch.nn as nn
@@ -99,8 +98,13 @@ def train_generator_hff(
     generator.train()
     criterion = nn.MSELoss()
     optimizer = torch.optim.Adam(generator.parameters(), lr=float(gcfg["lr"]))
-    weights: Sequence[float] = gcfg.get("hff_stage_weights", [5.0, 5.0, 5.0, 5.0, 1.0])
+
+    # HFF weighting in Eq. (23), using mean squared error at each stage.
     lambda_h = float(gcfg.get("lambda_h", 0.01))
+    # Stage order: maxpool, layer1, layer2, layer3, layer4.
+    w1, w2, w3, w4, w5 = map(
+        float, gcfg.get("hff_stage_weights", [5.0, 5.0, 5.0, 5.0, 1.0])
+    )
 
     for epoch in range(int(gcfg["epochs"])):
         running = 0.0
@@ -112,7 +116,12 @@ def train_generator_hff(
             reconstructed = generator(target_feature)
             rec_features = extract_hierarchical_features(backbone, reconstructed)
             pixel_loss = criterion(reconstructed, images)
-            hff_loss = sum(float(w) * criterion(rf, gf.detach()) for w, rf, gf in zip(weights, rec_features, real_features))
+            hff_loss = sum(
+                w_i * criterion(pred, ref.detach())
+                for w_i, pred, ref in zip(
+                    (w1, w2, w3, w4, w5), rec_features, real_features, strict=True
+                )
+            )
             loss = pixel_loss + lambda_h * hff_loss
             optimizer.zero_grad()
             loss.backward()
